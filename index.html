@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎓 Выпускной 4Д  2026</title>
+  <title>🎓 Выпускной 4Д — 30 мая 2026</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
 
     :root {
-      --gold: #ffbb00;
+      --gold: #c9a84c;
       --gold-light: #f0d080;
       --dark: #0d0d1a;
       --card-bg: #1a1a2e;
@@ -462,8 +462,8 @@
 
 <script>
   /* ─── CONFIG ─── */
-  const FOLDER = "C:\\Users\\Олег\\Desktop\\2026-05-30 Выпускной 4Д\\Photos";
-  const TOTAL  = 235;
+  const RAW_BASE = "https://raw.githubusercontent.com/olegkotovdm-max/-4-/main/";
+  const TOTAL    = 235;
 
   /* поддерживаемые расширения (проверяем в этом порядке) */
   const EXTS = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
@@ -498,8 +498,7 @@
     const img = document.createElement('img');
     // Строим путь через file://
     // Попробуем первое расширение, при ошибке — следующее
-    const buildPath = (n, ext) =>
-      `file:///C:/Users/%D0%9E%D0%BB%D0%B5%D0%B3/Desktop/2026-05-30%20%D0%92%D1%8B%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%BE%D0%B9%204%D0%94/Photos/${n}.${ext}`;
+    const buildPath = (n, ext) => `${RAW_BASE}${n}.${ext}`;
 
     // Сначала пробуем jpg
     img.src = buildPath(i, 'jpg');
@@ -512,16 +511,9 @@
       if (extIdx < EXTS.length) {
         this.src = buildPath(i, EXTS[extIdx]);
       } else {
-        // Попробуем без кодировки (на случай русских путей)
-        const raw = `https://github.com/olegkotovdm-max/-4-/blob/main/${i}.jpg`;
-        if (this.src !== raw) {
-          this.src = raw;
-          extIdx = -1; // сбросим чтобы не уйти в loop
-        } else {
-          card.classList.add('error');
-          card.style.display = 'none';
-          updateCount();
-        }
+        card.classList.add('error');
+        card.style.display = 'none';
+        updateCount();
       }
     };
 
