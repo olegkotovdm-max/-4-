@@ -513,7 +513,7 @@
         this.src = buildPath(i, EXTS[extIdx]);
       } else {
         // Попробуем без кодировки (на случай русских путей)
-        const raw = `file:///C:/Users/Олег/Desktop/2026-05-30 Выпускной 4Д/Photos/${i}.jpg`;
+        const raw = `https://github.com/olegkotovdm-max/-4-/blob/main/${i}.jpg`;
         if (this.src !== raw) {
           this.src = raw;
           extIdx = -1; // сбросим чтобы не уйти в loop
